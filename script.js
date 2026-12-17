@@ -1,64 +1,65 @@
 
-// Get the user's current location
-function getLocation() {
-  const status = document.getElementById("locationStatus");
+function loadDashboard() {
+  const table = document.getElementById("reportTable");
 
-  if (!navigator.geolocation) {
-    status.textContent = "Location is not supported.";
-    return;
-  }
+  if (!table) return;
 
-  status.textContent = "Getting your location...";
-
-  navigator.geolocation.getCurrentPosition(
-    function(position) {
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
-
-      document.getElementById("location").value =
-        lat + ", " + lon;
-
-      status.textContent = "Location captured successfully!";
-    },
-    function() {
-      status.textContent =
-        "Unable to get location. Please enter it manually.";
-    }
+  const reports = JSON.parse(
+    localStorage.getItem("rapidReachReports") || "[]"
   );
-}
 
-// Submit accident report
-const form = document.getElementById("accidentForm");
+  table.innerHTML = "";
 
-if (form) {
-  form.addEventListener("submit", function(event) {
-    event.preventDefault();
+  let reviewed = 0;
 
-    const report = {
-      id: Date.now(),
-      name: document.getElementById("name").value,
-      phone: document.getElementById("phone").value,
-      type: document.getElementById("type").value,
-      location: document.getElementById("location").value,
-      description: document.getElementById("description").value,
-      status: "Pending",
-      date: new Date().toLocaleString()
-    };
+  reports.forEach(function(report) {
+    if (report.status === "Reviewed") reviewed++;
 
-    let reports = JSON.parse(
-      localStorage.getItem("rapidReachReports") || "[]"
-    );
+    const row = document.createElement("tr");
 
-    reports.push(report);
+    [
+      report.type,
+      report.location,
+      report.description,
+      report.date,
+      report.status
+    ].forEach(function(value) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
 
-    localStorage.setItem(
-      "rapidReachReports",
-      JSON.stringify(reports)
-    );
+    const actionCell = document.createElement("td");
+    const button = document.createElement("button");
 
-    document.getElementById("message").textContent =
-      "Report submitted successfully!";
+    button.textContent = "Mark Reviewed";
+    button.className = "btn";
 
-    form.reset();
+    button.addEventListener("click", function() {
+      report.status = "Reviewed";
+      localStorage.setItem(
+        "rapidReachReports",
+        JSON.stringify(reports)
+      );
+      loadDashboard();
+    });
+
+    actionCell.appendChild(button);
+    row.appendChild(actionCell);
+    table.appendChild(row);
   });
+
+  document.getElementById("totalReports").textContent =
+    reports.length;
+
+  document.getElementById("pendingReports").textContent =
+    reports.length - reviewed;
+
+  document.getElementById("reviewedReports").textContent =
+    reviewed;
+
+  document.getElementById("emptyMessage").style.display =
+    reports.length ? "none" : "block";
 }
+
+loadDashboard();
