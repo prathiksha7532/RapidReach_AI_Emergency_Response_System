@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Dashboard | RapidReach AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <h2>🚨 RapidReach AI</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report Accident</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="safety.html">Safety</a>
+    </nav>
+  </header>
+
+  <section class="features">
+    <h2>Emergency Coordination Dashboard</h2>
+    <p>View accident reports submitted in this browser.</p>
+
+    <div class="feature-container">
+      <div class="feature-card">
+        <h3>Total Reports</h3>
+        <h2 id="totalReports">0</h2>
+      </div>
+
+      <div class="feature-card">
+        <h3>Pending Reports</h3>
+        <h2 id="pendingReports">0</h2>
+      </div>
+
+      <div class="feature-card">
+        <h3>Reviewed Reports</h3>
+        <h2 id="reviewedReports">0</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Accident Report Records</h2>
+
+    <div style="overflow-x:auto;">
+      <table border="1" cellpadding="12"
+        cellspacing="0" width="100%"
+        style="background:white;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="reportTable">
+        </tbody>
+      </table>
+    </div>
+
+    <p id="emptyMessage">No reports available yet.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 RapidReach AI | Hackathon Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
