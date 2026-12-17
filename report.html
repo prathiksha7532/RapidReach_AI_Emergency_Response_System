@@ -1,76 +1,33 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Report Accident | RapidReach AI</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+function getLocation() {
+  const locationInput = document.getElementById("location");
+  const status = document.getElementById("locationStatus");
 
-  <header class="navbar">
-    <h2>🚨 RapidReach AI</h2>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="report.html">Report Accident</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="safety.html">Safety</a>
-    </nav>
-  </header>
+  if (!navigator.geolocation) {
+    status.textContent = "Geolocation is not supported.";
+    return;
+  }
 
-  <section class="features">
-    <h2>Report a Road Accident</h2>
-    <p>Share the incident details to support emergency coordination.</p>
+  status.textContent = "Getting your location...";
 
-    <form id="accidentForm" class="feature-card"
-      style="max-width:600px;margin:30px auto;text-align:left;">
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
 
-      <label>Your Name</label>
-      <input type="text" id="name" required
-        placeholder="Enter your name">
+      locationInput.value =
+        latitude + ", " + longitude;
 
-      <label>Contact Number</label>
-      <input type="tel" id="phone" required
-        pattern="[0-9]{10}"
-        placeholder="10-digit mobile number">
-
-      <label>Accident Type</label>
-      <select id="type" required>
-        <option value="">Select accident type</option>
-        <option>Vehicle Collision</option>
-        <option>Pedestrian Incident</option>
-        <option>Two-Wheeler Accident</option>
-        <option>Other Emergency</option>
-      </select>
-
-      <label>Incident Location</label>
-      <input type="text" id="location" required
-        placeholder="Enter accident location">
-
-      <button type="button" class="btn"
-        onclick="getLocation()">
-        📍 Get My Location
-      </button>
-
-      <p id="locationStatus"></p>
-
-      <label>Incident Description</label>
-      <textarea id="description" required
-        placeholder="Describe the incident briefly"></textarea>
-
-      <button type="submit" class="btn">
-        Submit Accident Report
-      </button>
-
-      <p id="message"></p>
-    </form>
-  </section>
-
-  <footer>
-    <p>© 2026 RapidReach AI | Hackathon Project</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+      status.textContent = "Location captured successfully!";
+    },
+    function(error) {
+      status.textContent =
+        "Location error: " + error.message;
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
+}
